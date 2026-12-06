@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "noticepilot.corpus.expected.v1",
+  "id": "synthetic-creative-fund",
+  "sourceTitle": "예제 창작 장학금 모집",
+  "noticeType": "scholarship",
+  "expected": {
+    "items": [
+      {
+        "assertionId": "synthetic-creative-fund-item",
+        "kind": "deadline",
+        "title": "예제 창작 장학금 모집",
+        "dateExpression": "2026-12-14",
+        "normalizedDate": "2026-12-14",
+        "evidence": "신청 마감일은 2026-12-14입니다.",
+        "reviewRequired": false
+      }
+    ],
+    "calendarEventCandidates": [
+      {
+        "assertionId": "synthetic-creative-fund-event",
+        "eventType": "deadline",
+        "title": "예제 창작 장학금 모집",
+        "dateExpression": "2026-12-14",
+        "normalizedDate": "2026-12-14",
+        "evidence": "신청 마감일은 2026-12-14입니다.",
+        "reviewRequired": false
+      }
+    ]
+  }
+}

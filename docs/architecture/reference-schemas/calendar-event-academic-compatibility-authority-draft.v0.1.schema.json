@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://noticepilot.example/reference-schemas/calendar-event-academic-compatibility-authority-draft.v0.1.schema.json",
+  "title": "NoticePilot reference-only CalendarEvent academic compatibility authority draft",
+  "description": "Documentation-only draft. It must not be used as a persisted, API, profile, feed, snapshot, ICS, or runtime schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "draftStatus",
+    "reconciliationDomain",
+    "academicCalendarScopeId",
+    "activeRevisionAuthority",
+    "operationalDateAuthority",
+    "academicEligibility",
+    "representativeSourceProjection",
+    "compatibilityGuards"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "noticepilot.calendarEventAcademicCompatibilityAuthorityDraft.v0.1"
+    },
+    "draftStatus": {
+      "const": "reference_only_not_runtime_or_persisted"
+    },
+    "reconciliationDomain": {
+      "const": "official_academic_calendar"
+    },
+    "academicCalendarScopeId": {
+      "enum": ["chuncheon_samcheok", "gangneung_wonju"]
+    },
+    "activeRevisionAuthority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["activeRevisionId", "reviewState", "publicationAuthority"],
+      "properties": {
+        "activeRevisionId": {"type": "string", "minLength": 1},
+        "reviewState": {"enum": ["auto_confirmed", "requires_review", "unknown"]},
+        "publicationAuthority": {"const": "active_calendar_event_revision_only"}
+      }
+    },
+    "operationalDateAuthority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hasValidNormalizedDate", "hasAuthoritativeOperationalDate"],
+      "properties": {
+        "hasValidNormalizedDate": {"type": "boolean"},
+        "hasAuthoritativeOperationalDate": {"type": "boolean"}
+      }
+    },
+    "academicEligibility": {
+      "type": "object",
+      "description": "Reference adapter input/decision only; it does not extend S28 v0.2.",
+      "additionalProperties": false,
+      "required": [
+        "activeRevisionReviewState",
+        "hasValidNormalizedDate",
+        "hasAuthoritativeOperationalDate",
+        "decisionCode"
+      ],
+      "properties": {
+        "activeRevisionReviewState": {"enum": ["auto_confirmed", "requires_review", "unknown"]},
+        "hasValidNormalizedDate": {"type": "boolean"},
+        "hasAuthoritativeOperationalDate": {"type": "boolean"},
+        "decisionCode": {
+          "enum": [
+            "eligible_active_revision_confirmed",
+            "review_state_requires_review",
+            "review_state_unknown",
+            "missing_authoritative_operational_date",
+            "invalid_normalized_date",
+            "representative_source_withheld"
+          ]
+        }
+      }
+    },
+    "representativeSourceProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["representativeSourceLinkId", "userFacingOfficialUrl", "publicationStatus"],
+      "properties": {
+        "representativeSourceLinkId": {"type": ["string", "null"]},
+        "userFacingOfficialUrl": {"type": ["string", "null"], "format": "uri"},
+        "publicationStatus": {
+          "enum": ["published_official_url", "published_safe_list_fallback", "withheld", "absent"]
+        }
+      }
+    },
+    "compatibilityGuards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generalNoticeDefaultPreserved",
+        "calendarEventMutationAuthorized",
+        "subscriptionProfileChangeAuthorized",
+        "persistedMigrationAuthorized",
+        "feedOrIcsActivationAuthorized"
+      ],
+      "properties": {
+        "generalNoticeDefaultPreserved": {"const": true},
+        "calendarEventMutationAuthorized": {"const": false},
+        "subscriptionProfileChangeAuthorized": {"const": false},
+        "persistedMigrationAuthorized": {"const": false},
+        "feedOrIcsActivationAuthorized": {"const": false}
+      }
+    }
+  }
+}

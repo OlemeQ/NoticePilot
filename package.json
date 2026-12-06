@@ -1,0 +1,52 @@
+{
+  "name": "hub",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node server/src/index.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start:server": "node server/src/index.js",
+    "test": "node --test src/utils/*.test.js server/src/__tests__/*.test.js server/src/domain/schemas/__tests__/*.test.js server/src/domain/adapters/__tests__/*.test.js server/src/services/__tests__/*.test.js scripts/*.test.js && npm run test:general-notice-collection:python && npm run validate:corpus",
+    "ci:javascript": "npm run build && npm test && npm run test:public-fixtures && npm run security:audit",
+    "test:frontend": "node --test src/utils/*.test.js",
+    "test:http": "node --test server/src/__tests__/*.test.js",
+    "test:schemas": "node --test server/src/domain/schemas/__tests__/*.test.js",
+    "test:adapters": "node --test server/src/domain/adapters/__tests__/*.test.js",
+    "test:corpus": "node --test scripts/*.test.js && npm run validate:corpus",
+    "validate:corpus": "node scripts/validate-test-corpus.mjs",
+    "test:foundation25": "cd packages/noticepilot-knu-crawler && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p 'test_*.py'",
+    "test:general-notice-collection:python": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s server/python/tests -p 'test_knu_incremental_*.py' -v",
+    "test:general-notice-collection": "npm run test:general-notice-collection:python && node --test server/src/__tests__/knuIncrementalCollectionContract.test.js",
+    "test:published-notice-calendar:unit": "cd packages/noticepilot-knu-crawler && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest tests.test_published_notice_calendar_contracts tests.test_published_notice_calendar_ics -v && cd ../.. && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s server/python/tests -p 'test_knu_incremental_*notice*.py' -v",
+    "test:published-notice-calendar:postgres:raw": "cd packages/noticepilot-knu-crawler && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p 'test_published_notice_calendar_postgres.py' -v && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p 'test_published_notice_subscription_postgres.py' -v",
+    "test:general-notice-s2": "node scripts/environment-dependent-postgres-verification.mjs general-notice-s2-postgres",
+    "test:general-notice-s2:raw": "cd packages/noticepilot-knu-crawler && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p 'test_general_notice_s2_*.py' -v && cd ../.. && node --test server/src/domain/adapters/__tests__/generalNoticeReconciliationInput.test.js",
+    "test:academic-postgres": "node scripts/environment-dependent-postgres-verification.mjs academic-postgres",
+    "test:academic-postgres:raw": "cd packages/noticepilot-knu-crawler && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p 'test_*academic*.py' -v && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p 'test_published_notice_calendar_postgres.py' -v && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p 'test_published_notice_subscription_postgres.py' -v && cd ../.. && node --test server/src/__tests__/academicRuntime*.test.js",
+    "test:public-beta-bash5": "node scripts/environment-dependent-bash5-verification.mjs",
+    "test:public-beta-bash5:raw": "node --test scripts/publicBetaDeploymentContract.test.js",
+    "test:public-beta": "node --test shared/publicAcademicBetaPolicy.test.js server/src/services/__tests__/publicAcademicProvisionLimiter.test.js server/src/__tests__/academicRuntimeDirectFeedProvisionRoutes.test.js scripts/publicBetaDeploymentContract.test.js",
+    "test:public-beta-cleanup": "node --test scripts/publicBetaSmokeCleanupPolicy.test.js",
+    "test:render-blueprint": "node --test scripts/renderBlueprintContract.test.js",
+    "test:render-smoke": "node --test scripts/renderPublicBetaSmokeContract.test.js",
+    "smoke:public-beta": "node scripts/environment-dependent-docker-verification.mjs",
+    "smoke:public-beta:raw": "bash scripts/run-public-beta-smoke.sh",
+    "smoke:render-public-beta": "bash scripts/run-render-public-beta-smoke.sh",
+    "security:audit": "npm audit --audit-level=high",
+    "test:public-fixtures": "cd packages/noticepilot-knu-crawler && python3 -B knu_crawler_probe.py --offline-parser-check && python3 -B knu_crawler_probe.py --offline-detail-check && python3 -B knu_observation_collector.py --offline-check && python3 -B -m unittest discover -s tests -p 'test_public_release_samples.py' && python3 -B -m unittest discover -s tests -p 'test_s29_postgres_persistence.py' && python3 -B -m unittest discover -s tests -p 'test_s30_samsung_calendar_qa.py' && python3 -B -m unittest discover -s tests -p 'test_published_notice_personal_config.py' && python3 -B -m unittest discover -s tests -p 'test_reproducible_package.py'"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.3",
+    "vite": "^8.1.6"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "noticepilot.academicScheduleContractFixture.v1",
+  "scopeDerivation": {
+    "scopeOrder": ["chuncheon_samcheok", "gangneung_wonju"],
+    "campusToScope": {
+      "chuncheon": "chuncheon_samcheok",
+      "samcheok": "chuncheon_samcheok",
+      "dogye": "chuncheon_samcheok",
+      "gangneung_wonju": "gangneung_wonju"
+    },
+    "cases": [
+      {
+        "selectedCampuses": ["dogye", "chuncheon", "samcheok", "dogye"],
+        "expectedScopeIds": ["chuncheon_samcheok"]
+      },
+      {
+        "selectedCampuses": ["gangneung_wonju", "samcheok", "chuncheon"],
+        "expectedScopeIds": ["chuncheon_samcheok", "gangneung_wonju"]
+      },
+      {
+        "selectedCampuses": ["samcheok", "gangneung_wonju", "dogye", "chuncheon"],
+        "expectedScopeIds": ["chuncheon_samcheok", "gangneung_wonju"]
+      }
+    ]
+  },
+  "reviewAuthority": {
+    "cases": [
+      {
+        "candidateReviewState": "auto_confirmed",
+        "activeRevisionReviewState": "requires_review",
+        "expectedEligible": false,
+        "expectedReason": "review_state_requires_review"
+      },
+      {
+        "candidateReviewState": "requires_review",
+        "activeRevisionReviewState": "auto_confirmed",
+        "expectedEligible": true,
+        "expectedReason": "eligible_active_revision_confirmed"
+      },
+      {
+        "candidateReviewState": "auto_confirmed",
+        "activeRevisionReviewState": "unknown",
+        "expectedEligible": false,
+        "expectedReason": "review_state_unknown"
+      }
+    ]
+  },
+  "dateAuthority": {
+    "hasValidNormalizedDate": true,
+    "hasAuthoritativeOperationalDate": false,
+    "expectedEligible": false,
+    "expectedReason": "missing_authoritative_operational_date"
+  },
+  "missingUnverified": {
+    "activeEvent": {
+      "calendarEventId": "evt_11111111111111111111111111111111",
+      "uid": "evt_11111111111111111111111111111111@noticepilot.example",
+      "sequence": 4,
+      "icsDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "observation": "missing_unverified"
+  },
+  "sourceProjection": {
+    "sourceLinks": [
+      {"sourceLinkId": "evsrc_11111111111111111111111111111111", "url": "https://www.kangwon.ac.kr/calendar/official"},
+      {"sourceLinkId": "evsrc_22222222222222222222222222222222", "url": "https://www.kangwon.ac.kr/notice/change-1"},
+      {"sourceLinkId": "evsrc_33333333333333333333333333333333", "url": "https://www.kangwon.ac.kr/notice/change-2"}
+    ],
+    "representativeSourceLinkId": "evsrc_33333333333333333333333333333333",
+    "expectedUserUrls": ["https://www.kangwon.ac.kr/notice/change-2"]
+  },
+  "urlPublication": {
+    "cases": [
+      {
+        "rawUrl": "https://www.kangwon.ac.kr/notice/view?session=private-session-value",
+        "safeFallbackUrl": "https://www.kangwon.ac.kr/ko/bbs/504/list.do",
+        "allowlistedQueryKeys": [],
+        "expectedUserUrl": "https://www.kangwon.ac.kr/ko/bbs/504/list.do"
+      },
+      {
+        "rawUrl": "https://www.kangwon.ac.kr/notice/view?opaque=9f81c4d957ab20e8b8c3841c6f448900",
+        "safeFallbackUrl": null,
+        "allowlistedQueryKeys": [],
+        "expectedUserUrl": null
+      },
+      {
+        "rawUrl": "https://www.kangwon.ac.kr/calendar/official",
+        "safeFallbackUrl": "https://www.kangwon.ac.kr/ko/bbs/504/list.do",
+        "allowlistedQueryKeys": [],
+        "expectedUserUrl": "https://www.kangwon.ac.kr/calendar/official"
+      },
+      {
+        "rawUrl": "https://www.kangwon.ac.kr/calendar/official?page=1",
+        "safeFallbackUrl": null,
+        "allowlistedQueryKeys": ["page"],
+        "expectedUserUrl": "https://www.kangwon.ac.kr/calendar/official?page=1"
+      }
+    ]
+  },
+  "campusSplit": {
+    "baselineEvent": {
+      "calendarEventId": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "uid": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@noticepilot.example",
+      "sequence": 2,
+      "academicCalendarScopeId": "gangneung_wonju"
+    },
+    "branches": [
+      {
+        "scopeId": "gangneung",
+        "isBaselineSuccessor": true,
+        "expectedCalendarEventId": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expectedUid": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@noticepilot.example",
+        "expectedSequence": 3
+      },
+      {
+        "scopeId": "wonju",
+        "isBaselineSuccessor": false,
+        "expectedCalendarEventId": "evt_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "expectedUid": "evt_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb@noticepilot.example",
+        "expectedSequence": 0
+      }
+    ]
+  }
+}

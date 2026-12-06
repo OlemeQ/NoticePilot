@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: noticepilot
+      POSTGRES_USER: noticepilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - public_beta_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U noticepilot -d noticepilot"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+
+  app:
+    build:
+      context: .
+      target: runtime
+      args:
+        VITE_NOTICEPILOT_PUBLIC_ACADEMIC_BETA: "true"
+    environment:
+      PORT: "8080"
+      NOTICEPILOT_ACADEMIC_DATABASE_URL: postgresql://noticepilot:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/noticepilot
+    volumes:
+      - type: bind
+        source: ${NOTICEPILOT_ACADEMIC_PARENT_SCHEDULE_PATH:?set the local path to the authorized academic schedule}
+        target: /srv/noticepilot/packages/noticepilot-knu-crawler/configs/academic_parent_schedules/knu_2026_academic_calendar.v0.1.json
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1::8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >
+          fetch('http://127.0.0.1:8080/api/health')
+          .then(r => { if (!r.ok) process.exit(1) })
+          .catch(() => process.exit(1))
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 15s
+
+volumes:
+  public_beta_postgres:

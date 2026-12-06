@@ -1,0 +1,48 @@
+{
+  "calendarEvent": {
+    "schemaVersion": "noticepilot.calendarEventRegistryEvent.v0.1",
+    "calendarEventId": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "idStrategy": "registry_assigned_opaque_v0",
+    "registryId": "academic-runtime-fixture",
+    "canonicalCandidateId": "cand_academic_runtime_fixture",
+    "canonicalSourceNoticeId": "knu-714-1",
+    "sourceCandidateIds": ["cand_academic_runtime_fixture"],
+    "sourceNoticeIds": ["knu-714-1"],
+    "relationBasis": "singleton",
+    "projection": {"title": "Academic runtime fixture"},
+    "status": "published",
+    "revisionNumber": 1,
+    "sequence": 0,
+    "activeRevisionId": "evrev_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "version": 1,
+    "createdAt": "2026-07-22T00:00:00+00:00",
+    "updatedAt": "2026-07-22T00:00:00+00:00",
+    "icsUidMigrationPerformed": false
+  },
+  "revision": {
+    "schemaVersion": "noticepilot.calendarEventRevision.v0.1",
+    "revisionId": "evrev_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "calendarEventId": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "revisionNumber": 1,
+    "sequence": 0,
+    "kind": "created",
+    "sourceCandidateId": "cand_academic_runtime_fixture",
+    "previousRevisionId": null,
+    "projection": {"title": "Academic runtime fixture"},
+    "active": true,
+    "recordedAt": "2026-07-22T00:00:00+00:00",
+    "evidencePairIds": []
+  },
+  "authority": {
+    "schemaVersion": "noticepilot.academicCalendarRevisionAuthority.v0.1",
+    "calendarEventId": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "calendarEventRevisionId": "evrev_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "reconciliationDomain": "official_academic_calendar",
+    "academicCalendarScopeId": "chuncheon_samcheok",
+    "reviewState": "auto_confirmed",
+    "hasValidNormalizedDate": true,
+    "hasAuthoritativeOperationalDate": true,
+    "representativeSourceLinkId": "evsrc_cccccccccccccccccccccccccccccccc",
+    "representativeSourcePublicationStatus": "published_official_url"
+  }
+}

@@ -1,0 +1,77 @@
+{
+	# Keep both the Caddy control plane and the calendar application upstream local.
+	admin 127.0.0.1:2019
+	auto_https disable_redirects
+	skip_install_trust
+	servers {
+		protocols h1 h2
+	}
+	log default {
+		format filter {
+			request>uri replace [REDACTED]
+			request>headers>Authorization delete
+			request>headers>Cookie delete
+			request>headers>Referer delete
+			wrap json
+		}
+	}
+}
+
+https://{$NOTICEPILOT_PUBLISHED_LAN_HOST}:28443 {
+	# The hostname remains stable across DHCP address changes; only the current
+	# Wi-Fi peers plus this Mac's exact loopback peers are admitted.
+	bind 0.0.0.0 {$NOTICEPILOT_PUBLISHED_LAN_IPV6_BIND}
+	tls internal
+
+	header {
+		-Server
+	}
+
+	@calendar {
+		method GET HEAD
+		remote_ip {$NOTICEPILOT_PUBLISHED_LAN_CIDR} fe80::/10 127.0.0.0/8 ::1/128
+		vars_regexp {http.request.uri} ^/calendar/published/[A-Za-z0-9_-]{32,256}\.ics$
+	}
+
+	handle @calendar {
+		reverse_proxy 127.0.0.1:18766 {
+			header_up -Authorization
+			header_up -Cookie
+			header_up -Forwarded
+			header_up -Proxy-Authorization
+			header_up -Referer
+
+			@upstream_failure status 5xx
+			handle_response @upstream_failure {
+				header Cache-Control "no-store"
+				header Content-Type "text/plain; charset=utf-8"
+				header Content-Security-Policy "default-src 'none'"
+				header Referrer-Policy "no-referrer"
+				header Retry-After "300"
+				header X-Content-Type-Options "nosniff"
+				respond "temporarily unavailable" 503
+			}
+		}
+	}
+
+	# All non-calendar routes, methods, encodings, and non-LAN callers receive
+	# the same non-disclosing response. Site access logging is intentionally absent.
+	handle {
+		header Cache-Control "no-store"
+		header Content-Type "text/plain; charset=utf-8"
+		header Content-Security-Policy "default-src 'none'"
+		header Referrer-Policy "no-referrer"
+		header X-Content-Type-Options "nosniff"
+		respond "not found" 404
+	}
+
+	handle_errors {
+		header Cache-Control "no-store"
+		header Content-Type "text/plain; charset=utf-8"
+		header Content-Security-Policy "default-src 'none'"
+		header Referrer-Policy "no-referrer"
+		header Retry-After "300"
+		header X-Content-Type-Options "nosniff"
+		respond "temporarily unavailable" 503
+	}
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "noticepilot.publishedNoticePersonalCalendarConfig.v0.2",
+  "institutionId": "kangwon.ac.kr",
+  "profile": {
+    "calendarName": "NoticePilot Example Calendar",
+    "timezone": "Asia/Seoul"
+  },
+  "boards": [
+    {
+      "boardId": "504",
+      "displayLabel": "일반공지"
+    },
+    {
+      "boardId": "715",
+      "displayLabel": "행사안내"
+    },
+    {
+      "boardId": "717",
+      "displayLabel": "취업정보"
+    },
+    {
+      "boardId": "719",
+      "displayLabel": "공모전"
+    },
+    {
+      "boardId": "720",
+      "displayLabel": "학사공지"
+    },
+    {
+      "boardId": "721",
+      "displayLabel": "장학공지"
+    },
+    {
+      "boardId": "biz-community-notice",
+      "displayLabel": "경영학전공 공지사항"
+    }
+  ],
+  "excludedCanonicalBoardIds": [
+    "716",
+    "722",
+    "723"
+  ],
+  "rejectedAliasBoardIds": [
+    "718",
+    "750"
+  ],
+  "campusPolicy": {
+    "selectedCampuses": [
+      "chuncheon",
+      "samcheok",
+      "dogye",
+      "gangneung_wonju"
+    ],
+    "includeAll": true,
+    "includeUnknown": false
+  },
+  "deduplication": {
+    "leadingSourceLabels": [
+      "[일반공지]",
+      "[행사안내]",
+      "[장학공지]"
+    ],
+    "precedence": [
+      {
+        "preferredBoardId": "715",
+        "suppressedBoardId": "504"
+      },
+      {
+        "preferredBoardId": "721",
+        "suppressedBoardId": "504"
+      }
+    ]
+  },
+  "collection": {
+    "pageSize": 10,
+    "frontierWindowSize": 3,
+    "maximumUniqueNotices": 60,
+    "maximumPinnedNotices": 128,
+    "maximumPhysicalRequestsPerBoard": 8,
+    "connectTimeoutSeconds": 5,
+    "readTimeoutSeconds": 15,
+    "refresh": {
+      "maximumPages": 2,
+      "maximumRunPhysicalRequests": 56,
+      "deadlineSeconds": 240
+    }
+  }
+}

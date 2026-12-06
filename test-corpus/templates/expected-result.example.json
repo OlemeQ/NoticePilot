@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "noticepilot.corpus.expected.v1",
+  "id": "example-001",
+  "sourceTitle": "Example scholarship notice",
+  "noticeType": "scholarship",
+  "expected": {
+    "items": [
+      {
+        "assertionId": "item-submission-001",
+        "kind": "submission",
+        "title": "Example required document",
+        "dateExpression": null,
+        "normalizedDate": null,
+        "evidence": "Required document: transcript",
+        "reviewRequired": false
+      },
+      {
+        "assertionId": "item-deadline-001",
+        "kind": "deadline",
+        "title": "Example application deadline",
+        "dateExpression": "2026-07-10 through 2026-07-20",
+        "normalizedDate": "2026-07-20",
+        "evidence": "Application period: 2026-07-10 through 2026-07-20",
+        "reviewRequired": false
+      }
+    ],
+    "calendarEventCandidates": [
+      {
+        "assertionId": "candidate-start-001",
+        "title": "Example application start",
+        "eventType": "start",
+        "dateExpression": "2026-07-10 through 2026-07-20",
+        "normalizedDate": "2026-07-10",
+        "evidence": "Application period: 2026-07-10 through 2026-07-20",
+        "reviewRequired": false
+      },
+      {
+        "assertionId": "candidate-deadline-001",
+        "title": "Example application deadline",
+        "eventType": "deadline",
+        "dateExpression": "2026-07-10 through 2026-07-20",
+        "normalizedDate": "2026-07-20",
+        "evidence": "Application period: 2026-07-10 through 2026-07-20",
+        "reviewRequired": false
+      }
+    ]
+  }
+}

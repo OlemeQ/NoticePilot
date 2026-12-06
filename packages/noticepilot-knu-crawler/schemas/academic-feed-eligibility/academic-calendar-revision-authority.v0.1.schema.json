@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://noticepilot.example/schemas/academic-calendar-revision-authority.v0.1.schema.json",
+  "title": "NoticePilot AcademicCalendarRevisionAuthority v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "calendarEventId",
+    "calendarEventRevisionId",
+    "reconciliationDomain",
+    "academicCalendarScopeId",
+    "reviewState",
+    "hasValidNormalizedDate",
+    "hasAuthoritativeOperationalDate",
+    "representativeSourceLinkId",
+    "representativeSourcePublicationStatus"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "noticepilot.academicCalendarRevisionAuthority.v0.1"},
+    "calendarEventId": {"type": "string", "pattern": "^evt_[0-9a-f]{32}$"},
+    "calendarEventRevisionId": {"type": "string", "pattern": "^evrev_[0-9a-f]{32}$"},
+    "reconciliationDomain": {"const": "official_academic_calendar"},
+    "academicCalendarScopeId": {"enum": ["chuncheon_samcheok", "gangneung_wonju"]},
+    "reviewState": {"enum": ["auto_confirmed", "requires_review", "unknown"]},
+    "hasValidNormalizedDate": {"type": "boolean"},
+    "hasAuthoritativeOperationalDate": {"type": "boolean"},
+    "representativeSourceLinkId": {
+      "oneOf": [
+        {"type": "string", "pattern": "^evsrc_[0-9a-f]{32}$"},
+        {"type": "null"}
+      ]
+    },
+    "representativeSourcePublicationStatus": {
+      "enum": ["published_official_url", "published_safe_list_fallback", "withheld", "absent"]
+    }
+  },
+  "if": {
+    "properties": {
+      "representativeSourcePublicationStatus": {"const": "absent"}
+    },
+    "required": ["representativeSourcePublicationStatus"]
+  },
+  "then": {
+    "properties": {
+      "representativeSourceLinkId": {"type": "null"}
+    }
+  },
+  "else": {
+    "properties": {
+      "representativeSourceLinkId": {
+        "type": "string",
+        "pattern": "^evsrc_[0-9a-f]{32}$"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "noticepilot.normalizedNotice.v0.4",
+  "noticeId": "knu-721-900002",
+  "sourceUrl": "https://noticepilot.example/fixtures/721/900002",
+  "title": "예제 창작 경진대회 접수",
+  "publishedAt": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "extractedText": "학생 접수 마감은 2026년 12월 22일 17:00까지입니다.",
+  "attachments": [],
+  "contentHash": "fb03f3bef3b3482f387639dbcf58bb8ddbe53238c1afe76e56d09eaa784ea7cf",
+  "board": {
+    "boardId": "721",
+    "category": "competition"
+  },
+  "campusScope": {
+    "campuses": [
+      "samcheok"
+    ],
+    "scopeType": "campus_specific",
+    "scopeBasis": "list",
+    "confidence": "high"
+  }
+}

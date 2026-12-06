@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "noticepilot.calendarCandidates.v0.4",
+  "sourceNoticeId": "knu-720-900001",
+  "sourceContentHash": "b63f21e0b4877b34b0b4e747cf7d5a5ac059048db614d43ba28d96a0cfb6a1cb",
+  "sourceTitle": "예제 장학금 신청 안내",
+  "sourceUrl": "https://noticepilot.example/fixtures/720/900001",
+  "timezone": "Asia/Seoul",
+  "sourceCampusScope": {
+    "campuses": [
+      "chuncheon"
+    ],
+    "scopeType": "campus_specific",
+    "scopeBasis": "list",
+    "confidence": "high"
+  },
+  "extractor": {
+    "version": "0.4.4",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "mode": "rule_based_v1"
+  },
+  "candidates": [
+    {
+      "id": "cand-knu-720-900001-69aa53fc8903",
+      "uidHint": "noticepilot-knu-720-900001-69aa53fc8903@noticepilot.example",
+      "sourceNoticeId": "knu-720-900001",
+      "sourceTitle": "예제 장학금 신청 안내",
+      "sourceUrl": "https://noticepilot.example/fixtures/720/900001",
+      "noticeType": "scholarship",
+      "campusScope": {
+        "campuses": [
+          "chuncheon"
+        ],
+        "scopeType": "campus_specific",
+        "scopeBasis": "list",
+        "confidence": "high"
+      },
+      "eventType": "application_deadline",
+      "targetActor": "student",
+      "title": "예제 장학금 신청 마감",
+      "dateText": "2026년 12월 21일",
+      "normalizedStart": "2026-12-21",
+      "normalizedEnd": null,
+      "isAllDay": true,
+      "evidence": "학생 신청 마감은 2026년 12월 21일까지입니다.",
+      "evidenceLineIndex": 0,
+      "confidence": "high",
+      "uncertaintyReasons": [],
+      "status": "auto_confirmed",
+      "includeInCalendarFeed": true,
+      "createdBy": "rule",
+      "reviewedByUser": false
+    }
+  ],
+  "summary": {
+    "candidateCount": 1,
+    "autoConfirmedCount": 1,
+    "needsReviewCount": 0,
+    "calendarFeedIncludedCount": 1
+  }
+}

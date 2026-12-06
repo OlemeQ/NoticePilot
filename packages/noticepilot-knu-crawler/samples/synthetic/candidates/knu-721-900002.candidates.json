@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "noticepilot.calendarCandidates.v0.4",
+  "sourceNoticeId": "knu-721-900002",
+  "sourceContentHash": "fb03f3bef3b3482f387639dbcf58bb8ddbe53238c1afe76e56d09eaa784ea7cf",
+  "sourceTitle": "예제 창작 경진대회 접수",
+  "sourceUrl": "https://noticepilot.example/fixtures/721/900002",
+  "timezone": "Asia/Seoul",
+  "sourceCampusScope": {
+    "campuses": [
+      "samcheok"
+    ],
+    "scopeType": "campus_specific",
+    "scopeBasis": "list",
+    "confidence": "high"
+  },
+  "extractor": {
+    "version": "0.4.4",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "mode": "rule_based_v1"
+  },
+  "candidates": [
+    {
+      "id": "cand-knu-721-900002-ed36f777e3f1",
+      "uidHint": "noticepilot-knu-721-900002-ed36f777e3f1@noticepilot.example",
+      "sourceNoticeId": "knu-721-900002",
+      "sourceTitle": "예제 창작 경진대회 접수",
+      "sourceUrl": "https://noticepilot.example/fixtures/721/900002",
+      "noticeType": "competition",
+      "campusScope": {
+        "campuses": [
+          "samcheok"
+        ],
+        "scopeType": "campus_specific",
+        "scopeBasis": "list",
+        "confidence": "high"
+      },
+      "eventType": "application_deadline",
+      "targetActor": "student",
+      "title": "예제 창작 경진대회 접수 신청 마감",
+      "dateText": "2026년 12월 22일 17:00",
+      "normalizedStart": "2026-12-22T17:00:00+09:00",
+      "normalizedEnd": null,
+      "isAllDay": false,
+      "evidence": "학생 접수 마감은 2026년 12월 22일 17:00까지입니다.",
+      "evidenceLineIndex": 0,
+      "confidence": "high",
+      "uncertaintyReasons": [],
+      "status": "auto_confirmed",
+      "includeInCalendarFeed": true,
+      "createdBy": "rule",
+      "reviewedByUser": false
+    }
+  ],
+  "summary": {
+    "candidateCount": 1,
+    "autoConfirmedCount": 1,
+    "needsReviewCount": 0,
+    "calendarFeedIncludedCount": 1
+  }
+}

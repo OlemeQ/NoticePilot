@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "noticepilot.corpus.expected.v1",
+  "id": "synthetic-book-grant",
+  "sourceTitle": "예제 도서 구매 지원",
+  "noticeType": "scholarship",
+  "expected": {
+    "items": [
+      {
+        "assertionId": "synthetic-book-grant-item",
+        "kind": "deadline",
+        "title": "예제 도서 구매 지원",
+        "dateExpression": "2026-12-15",
+        "normalizedDate": "2026-12-15",
+        "evidence": "신청서 제출은 2026-12-15까지입니다.",
+        "reviewRequired": false
+      }
+    ],
+    "calendarEventCandidates": [
+      {
+        "assertionId": "synthetic-book-grant-event",
+        "eventType": "deadline",
+        "title": "예제 도서 구매 지원",
+        "dateExpression": "2026-12-15",
+        "normalizedDate": "2026-12-15",
+        "evidence": "신청서 제출은 2026-12-15까지입니다.",
+        "reviewRequired": false
+      }
+    ]
+  }
+}

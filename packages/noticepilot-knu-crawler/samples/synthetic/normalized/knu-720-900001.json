@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "noticepilot.normalizedNotice.v0.4",
+  "noticeId": "knu-720-900001",
+  "sourceUrl": "https://noticepilot.example/fixtures/720/900001",
+  "title": "예제 장학금 신청 안내",
+  "publishedAt": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "extractedText": "학생 신청 마감은 2026년 12월 21일까지입니다.",
+  "attachments": [],
+  "contentHash": "b63f21e0b4877b34b0b4e747cf7d5a5ac059048db614d43ba28d96a0cfb6a1cb",
+  "board": {
+    "boardId": "720",
+    "category": "scholarship"
+  },
+  "campusScope": {
+    "campuses": [
+      "chuncheon"
+    ],
+    "scopeType": "campus_specific",
+    "scopeBasis": "list",
+    "confidence": "high"
+  }
+}

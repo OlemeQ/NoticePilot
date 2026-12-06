@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "noticepilot.academicLiveSourceToSubscriptionIcsDecision.v1",
+  "decisionStatus": "approved_for_task11_qrs_implementation",
+  "authorizedImplementation": {
+    "liveSourceCapture": {"institutionId": "kangwon.ac.kr", "boardIds": ["714", "873"]},
+    "parentRepresentationAndResolution": true,
+    "immutableSourceToParentBinding": true,
+    "sourceProvenance": true,
+    "approvedBindingActivation": true,
+    "existingDirectFeedIntegration": true,
+    "subscriptionIcs": true,
+    "privateOperatorRun": true
+  },
+  "preservedContracts": {
+    "academicLiveSourceObservationMigration": "0006_academic_live_source_observation",
+    "generalNotice": ["S27", "S28"],
+    "strictSchemaVersions": true,
+    "opaqueIds": true,
+    "standardIcsUrl": "deferred"
+  },
+  "sourceIdentity": {
+    "institutionId": "kangwon.ac.kr",
+    "identityFields": ["institution_id", "board_id", "pst_sn"],
+    "boardScopes": {"714": "chuncheon_samcheok", "873": "gangneung_wonju"}
+  },
+  "activationBoundary": {
+    "automaticProfileCreationFromCapture": false,
+    "automaticFeedCreationFromCapture": false,
+    "automaticActivationFromCapture": false,
+    "activationRequiresApprovedImmutableBinding": true
+  },
+  "prohibitions": {
+    "publicApi": false,
+    "scheduler": false,
+    "production": false,
+    "productionDatabase": false,
+    "generalRegistryExpansion": false,
+    "missingObservationCancellation": false,
+    "genericCorrectionAutoactivation": false,
+    "profileSchemaChanges": false
+  }
+}

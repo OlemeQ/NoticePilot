@@ -1,0 +1,12 @@
+{
+  "expectedCandidateCount": 1,
+  "expectedAutoConfirmedCount": 1,
+  "expectedEvents": [
+    {
+      "eventType": "application_deadline",
+      "targetActor": "student",
+      "normalizedStart": "2026-12-21",
+      "shouldAutoConfirm": true
+    }
+  ]
+}

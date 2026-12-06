@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "noticepilot.corpus.expected.v1",
+  "id": "synthetic-research-materials",
+  "sourceTitle": "예제 연구재료 장학금",
+  "noticeType": "scholarship",
+  "expected": {
+    "items": [
+      {
+        "assertionId": "synthetic-research-materials-item",
+        "kind": "caution",
+        "title": "예제 연구재료 장학금",
+        "dateExpression": "추후 공지",
+        "normalizedDate": null,
+        "evidence": "추가 모집 기간은 추후 공지합니다.",
+        "reviewRequired": true
+      }
+    ],
+    "calendarEventCandidates": [
+      {
+        "assertionId": "synthetic-research-materials-event",
+        "eventType": "other",
+        "title": "예제 연구재료 장학금",
+        "dateExpression": "추후 공지",
+        "normalizedDate": null,
+        "evidence": "추가 모집 기간은 추후 공지합니다.",
+        "reviewRequired": true
+      }
+    ]
+  }
+}

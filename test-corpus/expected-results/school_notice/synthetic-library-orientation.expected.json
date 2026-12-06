@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "noticepilot.corpus.expected.v1",
+  "id": "synthetic-library-orientation",
+  "sourceTitle": "예제 도서관 오리엔테이션",
+  "noticeType": "school_notice",
+  "expected": {
+    "items": [
+      {
+        "assertionId": "synthetic-library-orientation-item",
+        "kind": "task",
+        "title": "예제 도서관 오리엔테이션",
+        "dateExpression": "2026-12-12",
+        "normalizedDate": "2026-12-12",
+        "evidence": "오리엔테이션은 2026-12-12에 시작합니다.",
+        "reviewRequired": false
+      }
+    ],
+    "calendarEventCandidates": [
+      {
+        "assertionId": "synthetic-library-orientation-event",
+        "eventType": "start",
+        "title": "예제 도서관 오리엔테이션",
+        "dateExpression": "2026-12-12",
+        "normalizedDate": "2026-12-12",
+        "evidence": "오리엔테이션은 2026-12-12에 시작합니다.",
+        "reviewRequired": false
+      }
+    ]
+  }
+}

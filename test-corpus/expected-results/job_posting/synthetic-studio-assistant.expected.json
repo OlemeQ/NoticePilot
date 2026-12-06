@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "noticepilot.corpus.expected.v1",
+  "id": "synthetic-studio-assistant",
+  "sourceTitle": "예제 스튜디오 도우미 모집",
+  "noticeType": "job_posting",
+  "expected": {
+    "items": [
+      {
+        "assertionId": "synthetic-studio-assistant-item",
+        "kind": "deadline",
+        "title": "예제 스튜디오 도우미 모집",
+        "dateExpression": "2026-12-18",
+        "normalizedDate": "2026-12-18",
+        "evidence": "지원 마감일은 2026-12-18입니다.",
+        "reviewRequired": false
+      }
+    ],
+    "calendarEventCandidates": [
+      {
+        "assertionId": "synthetic-studio-assistant-event",
+        "eventType": "deadline",
+        "title": "예제 스튜디오 도우미 모집",
+        "dateExpression": "2026-12-18",
+        "normalizedDate": "2026-12-18",
+        "evidence": "지원 마감일은 2026-12-18입니다.",
+        "reviewRequired": false
+      }
+    ]
+  }
+}

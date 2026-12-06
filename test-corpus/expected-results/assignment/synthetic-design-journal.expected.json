@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "noticepilot.corpus.expected.v1",
+  "id": "synthetic-design-journal",
+  "sourceTitle": "예제 디자인 기록 과제",
+  "noticeType": "assignment",
+  "expected": {
+    "items": [
+      {
+        "assertionId": "synthetic-design-journal-item",
+        "kind": "deadline",
+        "title": "예제 디자인 기록 과제",
+        "dateExpression": "2026-12-16 13:00",
+        "normalizedDate": "2026-12-16",
+        "evidence": "기록지 제출은 2026-12-16 13:00까지입니다.",
+        "reviewRequired": true
+      }
+    ],
+    "calendarEventCandidates": [
+      {
+        "assertionId": "synthetic-design-journal-event",
+        "eventType": "deadline",
+        "title": "예제 디자인 기록 과제",
+        "dateExpression": "2026-12-16 13:00",
+        "normalizedDate": "2026-12-16",
+        "evidence": "기록지 제출은 2026-12-16 13:00까지입니다.",
+        "reviewRequired": true
+      }
+    ]
+  }
+}

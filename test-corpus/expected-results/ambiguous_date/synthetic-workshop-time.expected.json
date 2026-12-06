@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "noticepilot.corpus.expected.v1",
+  "id": "synthetic-workshop-time",
+  "sourceTitle": "예제 워크숍 일정",
+  "noticeType": "ambiguous_date",
+  "expected": {
+    "items": [
+      {
+        "assertionId": "synthetic-workshop-time-item",
+        "kind": "caution",
+        "title": "예제 워크숍 일정",
+        "dateExpression": "다음 주",
+        "normalizedDate": null,
+        "evidence": "다음 주에 안내하며 시간은 추후 공지합니다.",
+        "reviewRequired": true
+      }
+    ],
+    "calendarEventCandidates": [
+      {
+        "assertionId": "synthetic-workshop-time-event",
+        "eventType": "other",
+        "title": "예제 워크숍 일정",
+        "dateExpression": "다음 주",
+        "normalizedDate": null,
+        "evidence": "다음 주에 안내하며 시간은 추후 공지합니다.",
+        "reviewRequired": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+(not_found) {
+	header Cache-Control "no-store"
+	header Content-Type "text/plain; charset=utf-8"
+	header Content-Security-Policy "default-src 'none'"
+	header Referrer-Policy "no-referrer"
+	header X-Content-Type-Options "nosniff"
+	respond "not found" 404
+}
+
+{
+	admin off
+	auto_https off
+}
+
+# `bind` exposes the listener without making 0.0.0.0 a request Host matcher.
+http://:{$PORT} {
+	bind 0.0.0.0
+
+	@health {
+		method GET
+		vars_regexp {http.request.uri} ^/api/health$
+	}
+
+	handle @health {
+		reverse_proxy 127.0.0.1:3001 {
+			header_up Host 127.0.0.1:3001
+			header_up -Authorization
+			header_up -Cookie
+			header_up -Forwarded
+			header_up -Proxy-Authorization
+			header_up -Referer
+			header_up -X-Forwarded-Host
+
+			@upstream_failure status 5xx
+			handle_response @upstream_failure {
+				header Cache-Control "no-store"
+				header Content-Type "text/plain; charset=utf-8"
+				header Content-Security-Policy "default-src 'none'"
+				header Referrer-Policy "no-referrer"
+				header Retry-After "300"
+				header X-Content-Type-Options "nosniff"
+				respond "temporarily unavailable" 503
+			}
+		}
+	}
+
+	@calendar {
+		method GET HEAD
+		vars_regexp {http.request.uri} ^/calendar/postgres/[A-Za-z0-9_-]{32,256}\.ics$
+	}
+
+	handle @calendar {
+		reverse_proxy 127.0.0.1:3001 {
+			header_up Host 127.0.0.1:3001
+			header_up -Authorization
+			header_up -Cookie
+			header_up -Forwarded
+			header_up -Proxy-Authorization
+			header_up -Referer
+			header_up -X-Forwarded-Host
+
+			@upstream_failure status 5xx
+			handle_response @upstream_failure {
+				header Cache-Control "no-store"
+				header Content-Type "text/plain; charset=utf-8"
+				header Content-Security-Policy "default-src 'none'"
+				header Referrer-Policy "no-referrer"
+				header Retry-After "300"
+				header X-Content-Type-Options "nosniff"
+				respond "temporarily unavailable" 503
+			}
+		}
+	}
+
+	# Keep all non-allowlisted API and capability routes outside the SPA fallback.
+	@reserved {
+		path /api /api/* /calendar /calendar/*
+	}
+
+	handle @reserved {
+		import not_found
+	}
+
+	@browserNotice {
+		method GET HEAD
+		path /third-party-licenses.md
+	}
+
+	@static {
+		method GET HEAD
+	}
+
+	handle @browserNotice {
+		root * /srv/noticepilot/dist
+		@missingNotice not file {path}
+		handle @missingNotice {
+			import not_found
+		}
+		handle {
+			header Content-Type "text/markdown; charset=utf-8"
+			header X-Content-Type-Options nosniff
+			file_server
+		}
+	}
+	handle @static {
+		root * /srv/noticepilot/dist
+		try_files {path} /index.html
+		file_server
+	}
+
+	handle {
+		import not_found
+	}
+
+	handle_errors {
+		header Cache-Control "no-store"
+		header Content-Type "text/plain; charset=utf-8"
+		header Content-Security-Policy "default-src 'none'"
+		header Referrer-Policy "no-referrer"
+		header Retry-After "300"
+		header X-Content-Type-Options "nosniff"
+		respond "temporarily unavailable" 503
+	}
+}

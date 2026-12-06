@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "noticepilot.corpus.expected.v1",
+  "id": "synthetic-poster",
+  "sourceTitle": "예제 포스터 공모전",
+  "noticeType": "competition",
+  "expected": {
+    "items": [
+      {
+        "assertionId": "synthetic-poster-item",
+        "kind": "deadline",
+        "title": "예제 포스터 공모전",
+        "dateExpression": "2026-12-17",
+        "normalizedDate": "2026-12-17",
+        "evidence": "포스터 접수는 2026-12-17까지입니다.",
+        "reviewRequired": false
+      }
+    ],
+    "calendarEventCandidates": [
+      {
+        "assertionId": "synthetic-poster-event",
+        "eventType": "deadline",
+        "title": "예제 포스터 공모전",
+        "dateExpression": "2026-12-17",
+        "normalizedDate": "2026-12-17",
+        "evidence": "포스터 접수는 2026-12-17까지입니다.",
+        "reviewRequired": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "noticepilot.publishedNoticePersonalCalendarConfigConformance.v0.1",
+  "vectors": [
+    {
+      "id": "V1-CANONICAL-V02",
+      "description": "The reviewed production v0.2 configuration is canonical.",
+      "configMutations": [],
+      "registryMutations": [],
+      "expected": {
+        "accept": true,
+        "canonicalByteLength": 1267,
+        "canonicalSha256": "c11703b9348c1614bd437a80f2c0c2dcbac6f13add794f26e16c7d2d92122325"
+      }
+    },
+    {
+      "id": "I1-EXTRA-TOP-LEVEL-KEY",
+      "description": "Unknown top-level configuration keys are rejected.",
+      "configMutations": [
+        { "operation": "add", "path": ["unexpected"], "value": true }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "I2-ALIAS-AS-CANONICAL-BOARD",
+      "description": "A rejected alias cannot be configured as a canonical board.",
+      "configMutations": [
+        { "operation": "replace", "path": ["boards", 0, "boardId"], "value": "718" }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "I3-OBSOLETE-BOARD-BOOTSTRAP-KEY",
+      "description": "The obsolete per-board bootstrap key is rejected.",
+      "configMutations": [
+        { "operation": "add", "path": ["boards", 0, "bootstrap"], "value": true }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "I4-OBSOLETE-COLLECTION-BOOTSTRAP-KEY",
+      "description": "The obsolete collection bootstrap object is rejected.",
+      "configMutations": [
+        {
+          "operation": "add",
+          "path": ["collection", "bootstrap"],
+          "value": { "maximumPages": 6, "maximumRunPhysicalRequests": 32 }
+        }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "I5-CYCLIC-DEDUPLICATION-PRECEDENCE",
+      "description": "The deduplication precedence graph must be acyclic.",
+      "configMutations": [
+        {
+          "operation": "append",
+          "path": ["deduplication", "precedence"],
+          "value": { "preferredBoardId": "504", "suppressedBoardId": "715" }
+        }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "I6-DUPLICATE-DEDUPLICATION-PRECEDENCE-EDGE",
+      "description": "Duplicate deduplication precedence edges are rejected.",
+      "configMutations": [
+        {
+          "operation": "append",
+          "path": ["deduplication", "precedence"],
+          "value": { "preferredBoardId": "715", "suppressedBoardId": "504" }
+        }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "I7-CONTROL-CHARACTER",
+      "description": "Configured strings containing control characters are rejected.",
+      "configMutations": [
+        { "operation": "replace", "path": ["boards", 0, "displayLabel"], "value": "일반\u0000공지" }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "I8-NON-NFC-STRING",
+      "description": "Configured strings must already be NFC-normalized.",
+      "configMutations": [
+        { "operation": "replace", "path": ["boards", 0, "displayLabel"], "value": "\u1100\u1161" }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "I9-DUPLICATE-CONFIGURED-BOARD-ID",
+      "description": "Configured canonical board IDs must be unique.",
+      "configMutations": [
+        { "operation": "replace", "path": ["boards", 1, "boardId"], "value": "504" }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "I11-NON-POSITIVE-COLLECTION-INTEGER",
+      "description": "Collection integer fields must be positive.",
+      "configMutations": [
+        { "operation": "replace", "path": ["collection", "pageSize"], "value": 0 }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "I12-INVALID-REFRESH-RUN-LIMIT-RELATION",
+      "description": "The refresh run limit equals board count times the per-board limit.",
+      "configMutations": [
+        {
+          "operation": "replace",
+          "path": ["collection", "refresh", "maximumRunPhysicalRequests"],
+          "value": 55
+        }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "I13-NON-POSITIVE-PINNED-NOTICE-LIMIT",
+      "description": "The pinned-notice safety bound must be positive.",
+      "configMutations": [
+        {
+          "operation": "replace",
+          "path": ["collection", "maximumPinnedNotices"],
+          "value": 0
+        }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "A1-INTEGER-ABOVE-SAFE-RANGE",
+      "description": "All integer-valued config fields reject values above 2^53 - 1.",
+      "configMutations": [
+        {
+          "operation": "replace",
+          "path": ["collection", "pageSize"],
+          "value": 9007199254740992
+        }
+      ],
+      "registryMutations": [],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    },
+    {
+      "id": "A2-CONFIGURED-BOARD-CATEGORY-MISSING",
+      "description": "Every configured canonical board requires a valid category string.",
+      "configMutations": [],
+      "registryMutations": [
+        { "operation": "removeBoardField", "boardId": "504", "field": "category" }
+      ],
+      "expected": { "accept": false, "errorCode": "config_invalid" }
+    }
+  ],
+  "boardSelectionVectors": [
+    {
+      "id": "I10-V1-SINGLE-CANONICAL-BOARD",
+      "boardIds": ["504"],
+      "expected": { "accept": true }
+    },
+    {
+      "id": "I10-V2-ORDERED-CANONICAL-SUBSET",
+      "boardIds": ["504", "717", "721"],
+      "expected": { "accept": true }
+    },
+    {
+      "id": "I10-V3-ALL-CANONICAL-BOARDS",
+      "boardIds": ["504", "715", "717", "719", "720", "721", "biz-community-notice"],
+      "expected": { "accept": true }
+    },
+    {
+      "id": "I10-I1-EMPTY-SELECTION",
+      "boardIds": [],
+      "expected": { "accept": false }
+    },
+    {
+      "id": "I10-I2-NON-CANONICAL-ORDER",
+      "boardIds": ["721", "720"],
+      "expected": { "accept": false }
+    },
+    {
+      "id": "I10-I3-DUPLICATE-BOARD",
+      "boardIds": ["720", "720"],
+      "expected": { "accept": false }
+    },
+    {
+      "id": "I10-I4-EXCLUDED-CANONICAL-BOARD",
+      "boardIds": ["716"],
+      "expected": { "accept": false }
+    },
+    {
+      "id": "I10-I5-REJECTED-ALIAS",
+      "boardIds": ["718"],
+      "expected": { "accept": false }
+    },
+    {
+      "id": "I10-I6-UNKNOWN-BOARD",
+      "boardIds": ["999"],
+      "expected": { "accept": false }
+    },
+    {
+      "id": "I10-I7-NON-STRING-BOARD",
+      "boardIds": [720],
+      "expected": { "accept": false }
+    }
+  ]
+}

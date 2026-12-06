@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "noticepilot.academicFeedEligibilityFixture.v0.1",
+  "academicInputBase": {
+    "schemaVersion": "noticepilot.academicFeedEligibilityInputView.v0.1",
+    "calendarEventId": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "activeRevisionId": "evrev_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "authorityRevisionId": "evrev_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "activeRevisionReviewState": "auto_confirmed",
+    "hasValidNormalizedDate": true,
+    "hasAuthoritativeOperationalDate": true,
+    "representativeSourcePublicationStatus": "published_official_url",
+    "academicCalendarScopeId": "chuncheon_samcheok"
+  },
+  "calendarEvent": {
+    "calendarEventId": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "activeRevisionId": "evrev_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "revision": {
+    "revisionId": "evrev_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "calendarEventId": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "authorityBase": {
+    "schemaVersion": "noticepilot.academicCalendarRevisionAuthority.v0.1",
+    "calendarEventId": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "calendarEventRevisionId": "evrev_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "reconciliationDomain": "official_academic_calendar",
+    "academicCalendarScopeId": "chuncheon_samcheok",
+    "reviewState": "auto_confirmed",
+    "hasValidNormalizedDate": true,
+    "hasAuthoritativeOperationalDate": true,
+    "representativeSourceLinkId": "evsrc_cccccccccccccccccccccccccccccccc",
+    "representativeSourcePublicationStatus": "published_official_url"
+  },
+  "decisionBase": {
+    "schemaVersion": "noticepilot.academicFeedEligibilityDecision.v0.1",
+    "eligible": true,
+    "reason": "eligible_active_revision_confirmed"
+  }
+}

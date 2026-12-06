@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://noticepilot.example/schemas/academic-feed-eligibility-decision.v0.1.schema.json",
+  "title": "NoticePilot AcademicFeedEligibilityDecision v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "eligible", "reason"],
+  "properties": {
+    "schemaVersion": {"const": "noticepilot.academicFeedEligibilityDecision.v0.1"},
+    "eligible": {"type": "boolean"},
+    "reason": {
+      "enum": [
+        "review_state_requires_review",
+        "review_state_unknown",
+        "invalid_normalized_date",
+        "missing_authoritative_operational_date",
+        "representative_source_withheld",
+        "eligible_active_revision_confirmed"
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "noticepilot.calendarEventAcademicRuntimeDecision.v1",
+  "decisionStatus": "approved_for_constrained_implementation",
+  "frozenContracts": {
+    "subscriptionProfile": "noticepilot.subscriptionProfile.v0.1",
+    "calendarEventRevision": "noticepilot.calendarEventRevision.v0.1",
+    "activeCalendarEventProjection": "noticepilot.activeCalendarEventProjection.v0.1",
+    "feedEligibilityInputView": "noticepilot.feedEligibilityInputView.v0.2",
+    "feedEligibilityDecision": "noticepilot.feedEligibilityDecision.v0.2",
+    "generalNoticeMutationAuthorized": false
+  },
+  "storageModel": {
+    "model": "academic_revision_authority_companion",
+    "companionSchema": "noticepilot.academicCalendarRevisionAuthority.v0.1",
+    "reconciliationDomain": "official_academic_calendar",
+    "minimumFields": ["schemaVersion", "calendarEventId", "calendarEventRevisionId", "reconciliationDomain", "academicCalendarScopeId", "reviewState", "hasValidNormalizedDate", "hasAuthoritativeOperationalDate", "representativeSourceLinkId", "representativeSourcePublicationStatus"],
+    "generalNoticeCompanionCreation": "none"
+  },
+  "domainDispatch": {
+    "missingDomainReadsAs": "general_notice",
+    "academicDomainMustBeExplicit": true,
+    "generalNoticeEligibilityInputSchema": "noticepilot.feedEligibilityInputView.v0.2",
+    "academicEligibilityInputSchema": "noticepilot.academicFeedEligibilityInputView.v0.1",
+    "mutuallyExclusive": true,
+    "inferenceInputsForbidden": ["board_id", "source_url", "title", "date", "campus", "subscription_profile", "crawler_type"]
+  },
+  "revisionAuthority": {
+    "publicationAuthority": "calendar_event_active_revision_and_matching_companion",
+    "activeRevisionMatchRequired": true,
+    "failClosedReason": "review_state_unknown",
+    "atomicCommitRequired": true,
+    "invalidConditions": ["companion_missing", "companion_duplicate", "calendar_event_id_mismatch", "active_revision_id_mismatch", "revision_missing", "reconciliation_domain_mismatch"]
+  },
+  "eligibilityModel": {
+    "inputSchema": "noticepilot.academicFeedEligibilityInputView.v0.1",
+    "decisionSchema": "noticepilot.academicFeedEligibilityDecision.v0.1",
+    "internalOnly": true,
+    "reviewStates": ["auto_confirmed", "requires_review", "unknown"],
+    "inputFields": ["calendarEventId", "activeRevisionId", "authorityRevisionId", "activeRevisionReviewState", "hasValidNormalizedDate", "hasAuthoritativeOperationalDate", "representativeSourcePublicationStatus", "academicCalendarScopeId"],
+    "reasonPrecedence": ["review_state_requires_review", "review_state_unknown", "invalid_normalized_date", "missing_authoritative_operational_date", "representative_source_withheld", "eligible_active_revision_confirmed"],
+    "crossDomainReasonPrecedence": "none"
+  },
+  "profileDecision": {
+    "subscriptionProfileImplementationAuthorized": false,
+    "scopeDerivation": "selected_campuses_through_source_specific_adapter",
+    "companionScopeValues": ["chuncheon_samcheok", "gangneung_wonju"],
+    "deferredDecisions": ["academic_schedule_options", "semester_bundle_selection", "field_nullability", "missing_field_default", "profile_version", "public_api_request_shape", "browser_persistence", "profile_migration"]
+  },
+  "migrationDecision": {
+    "existingCalendarEventMigration": "none",
+    "existingCalendarEventRevisionMigration": "none",
+    "existingSubscriptionProfileMigration": "none",
+    "existingFeedEligibilityFixtureMigration": "none",
+    "existingRegistryBackfill": "none",
+    "academicCompanionCreation": "new_academic_events_and_revisions_only"
+  },
+  "publicSurfaceDecision": {
+    "hiddenFields": ["reconciliation_domain", "academic_revision_authority_record", "academic_eligibility_input", "academic_eligibility_decision", "reason_precedence_internals", "representative_source_link_id"],
+    "unchangedBoundaries": ["express_public_api", "subscription_profile_public_payload", "browser_local_storage", "feed_snapshot_public_contract", "ics_serialization", "management_ui"]
+  },
+  "rollbackDecision": {
+    "actions": ["disable_academic_domain_dispatcher", "disable_academic_evaluator", "stop_new_academic_publication", "retain_companion_authority_as_inert_history", "continue_general_notice_s27_s28"],
+    "prohibitedMutations": ["historical_revision_deletion", "opaque_calendar_event_id_change", "uid_reuse", "uid_reissue", "sequence_decrease", "general_notice_record_rewrite", "registry_backfill_removal", "existing_feed_snapshot_rewrite"]
+  },
+  "implementationAuthority": {
+    "academicCompanionSchemaImplementationAuthorized": true,
+    "academicEligibilitySchemaImplementationAuthorized": true,
+    "academicDomainDispatcherImplementationAuthorized": true,
+    "existingSchemaMutationAuthorized": false,
+    "existingRecordBackfillAuthorized": false,
+    "subscriptionProfileChangeAuthorized": false,
+    "publicApiChangeAuthorized": false,
+    "feedSnapshotChangeAuthorized": false,
+    "icsActivationAuthorized": false,
+    "crawlerSourceActivationAuthorized": false,
+    "schedulerAuthorized": false
+  },
+  "activation": {
+    "runtimeImplementationStatus": "not_started",
+    "runtimeActivation": false,
+    "productionAuthorization": false
+  },
+  "baselineRegistry": {
+    "calendarEventCount": 900,
+    "revisionCount": 901,
+    "sourceLinkCount": 909,
+    "activeRevisionCount": 900
+  },
+  "deterministicScenarios": {
+    "existingGeneralNotice": {"domain": "omitted", "companion": "absent", "expectedEvaluator": "general_notice_s28_v0.2", "expectedMutation": "none"},
+    "eligibleAcademicEvent": {"domain": "official_academic_calendar", "companion": "present", "activeRevisionId": "evrev_academic_01", "authorityRevisionId": "evrev_academic_01", "reviewState": "auto_confirmed", "hasValidNormalizedDate": true, "hasAuthoritativeOperationalDate": true, "representativeSourcePublicationStatus": "published_official_url", "expectedEligible": true, "expectedReason": "eligible_active_revision_confirmed"},
+    "missingCompanion": {"domain": "official_academic_calendar", "companion": "absent", "expectedEligible": false, "expectedReason": "review_state_unknown"},
+    "revisionMismatch": {"domain": "official_academic_calendar", "companion": "revision_mismatch", "expectedEligible": false, "expectedReason": "review_state_unknown"},
+    "requiresReviewPrecedence": {"domain": "official_academic_calendar", "companion": "present", "activeRevisionId": "evrev_academic_02", "authorityRevisionId": "evrev_academic_02", "reviewState": "requires_review", "hasValidNormalizedDate": false, "hasAuthoritativeOperationalDate": false, "representativeSourcePublicationStatus": "withheld", "expectedEligible": false, "expectedReason": "review_state_requires_review"},
+    "invalidNormalizedDate": {"domain": "official_academic_calendar", "companion": "present", "activeRevisionId": "evrev_academic_03", "authorityRevisionId": "evrev_academic_03", "reviewState": "auto_confirmed", "hasValidNormalizedDate": false, "hasAuthoritativeOperationalDate": false, "representativeSourcePublicationStatus": "withheld", "expectedEligible": false, "expectedReason": "invalid_normalized_date"},
+    "missingOperationalAuthority": {"domain": "official_academic_calendar", "companion": "present", "activeRevisionId": "evrev_academic_04", "authorityRevisionId": "evrev_academic_04", "reviewState": "auto_confirmed", "hasValidNormalizedDate": true, "hasAuthoritativeOperationalDate": false, "representativeSourcePublicationStatus": "withheld", "expectedEligible": false, "expectedReason": "missing_authoritative_operational_date"},
+    "representativeSourceWithheld": {"domain": "official_academic_calendar", "companion": "present", "activeRevisionId": "evrev_academic_05", "authorityRevisionId": "evrev_academic_05", "reviewState": "auto_confirmed", "hasValidNormalizedDate": true, "hasAuthoritativeOperationalDate": true, "representativeSourcePublicationStatus": "withheld", "expectedEligible": false, "expectedReason": "representative_source_withheld"},
+    "rollback": {"academicDispatcher": "disabled", "generalNoticeRoute": "unchanged_s28_v0.2", "companionRecords": "retained_inert", "identityMutation": "none"}
+  }
+}

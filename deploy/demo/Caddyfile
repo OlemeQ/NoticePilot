@@ -1,0 +1,69 @@
+{
+	admin off
+	auto_https off
+}
+
+http://:{$PORT:8080} {
+	bind 0.0.0.0
+	header {
+		Referrer-Policy no-referrer
+		X-Content-Type-Options nosniff
+		-Server
+	}
+
+	@health {
+		method GET HEAD
+		path /api/health
+	}
+	@analyze {
+		method POST
+		path /api/analyze
+	}
+	@reserved {
+		path /api /api/* /calendar /calendar/* /subscription-feeds /subscription-feeds/*
+	}
+	@pages {
+		method GET HEAD
+	}
+
+	@browserNotice {
+		method GET HEAD
+		path /third-party-licenses.md
+	}
+
+	route {
+		handle @health {
+			reverse_proxy 127.0.0.1:3001
+		}
+		handle @analyze {
+			reverse_proxy 127.0.0.1:3001 {
+				header_up -Authorization
+				header_up -Cookie
+			}
+		}
+		handle @reserved {
+			header Cache-Control no-store
+			respond "not found" 404
+		}
+		handle @browserNotice {
+			root * /srv/noticepilot/dist
+			@missingNotice not file {path}
+			handle @missingNotice {
+				header Cache-Control no-store
+				respond "not found" 404
+			}
+			handle {
+				header Content-Type "text/markdown; charset=utf-8"
+				file_server
+			}
+		}
+		handle @pages {
+			root * /srv/noticepilot/dist
+			try_files {path} /index.html
+			file_server
+		}
+		handle {
+			respond "not found" 404
+		}
+	}
+}

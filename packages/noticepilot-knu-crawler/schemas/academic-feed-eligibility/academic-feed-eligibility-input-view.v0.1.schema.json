@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://noticepilot.example/schemas/academic-feed-eligibility-input-view.v0.1.schema.json",
+  "title": "NoticePilot AcademicFeedEligibilityInputView v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "calendarEventId",
+    "activeRevisionId",
+    "authorityRevisionId",
+    "activeRevisionReviewState",
+    "hasValidNormalizedDate",
+    "hasAuthoritativeOperationalDate",
+    "representativeSourcePublicationStatus",
+    "academicCalendarScopeId"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "noticepilot.academicFeedEligibilityInputView.v0.1"},
+    "calendarEventId": {"type": "string", "pattern": "^evt_[0-9a-f]{32}$"},
+    "activeRevisionId": {"type": "string", "pattern": "^evrev_[0-9a-f]{32}$"},
+    "authorityRevisionId": {"type": "string", "pattern": "^evrev_[0-9a-f]{32}$"},
+    "activeRevisionReviewState": {"enum": ["auto_confirmed", "requires_review", "unknown"]},
+    "hasValidNormalizedDate": {"type": "boolean"},
+    "hasAuthoritativeOperationalDate": {"type": "boolean"},
+    "representativeSourcePublicationStatus": {
+      "enum": ["published_official_url", "published_safe_list_fallback", "withheld", "absent"]
+    },
+    "academicCalendarScopeId": {"enum": ["chuncheon_samcheok", "gangneung_wonju"]}
+  }
+}

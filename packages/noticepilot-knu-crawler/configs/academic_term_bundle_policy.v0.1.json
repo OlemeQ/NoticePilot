@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "noticepilot.academicTermBundlePolicy.v0.1",
+  "policyVersion": "0.1",
+  "rules": [
+    {"ruleId":"spring-registration","semanticEventCode":"spring_registration","academicPhase":"spring","semanticMarkers":["spring","1학기"],"primaryTerm":"spring","allowedOccurrenceTerms":["spring"],"termMemberships":["spring"],"subscriptionBundle":"spring_summer","priority":100,"requiresReview":false},
+    {"ruleId":"spring-tuition","semanticEventCode":"spring_tuition_payment","academicPhase":"spring","semanticMarkers":["spring","1학기"],"primaryTerm":"spring","allowedOccurrenceTerms":["spring"],"termMemberships":["spring"],"subscriptionBundle":"spring_summer","priority":100,"requiresReview":false},
+    {"ruleId":"spring-open","semanticEventCode":"spring_open","academicPhase":"spring","semanticMarkers":["spring","1학기"],"primaryTerm":"spring","allowedOccurrenceTerms":["spring"],"termMemberships":["spring"],"subscriptionBundle":"spring_summer","priority":100,"requiresReview":false},
+    {"ruleId":"spring-close","semanticEventCode":"spring_close","academicPhase":"spring","semanticMarkers":["spring","1학기"],"primaryTerm":"spring","allowedOccurrenceTerms":["spring"],"termMemberships":["spring"],"subscriptionBundle":"spring_summer","priority":100,"requiresReview":false},
+    {"ruleId":"summer-session","semanticEventCode":"summer_session","academicPhase":"summer","semanticMarkers":["summer","여름 계절학기"],"primaryTerm":"summer","allowedOccurrenceTerms":["summer"],"termMemberships":["summer"],"subscriptionBundle":"spring_summer","priority":100,"requiresReview":false},
+    {"ruleId":"fall-registration","semanticEventCode":"fall_registration","academicPhase":"fall","semanticMarkers":["fall","2학기"],"primaryTerm":"fall","allowedOccurrenceTerms":["fall"],"termMemberships":["fall"],"subscriptionBundle":"fall_winter","priority":100,"requiresReview":false},
+    {"ruleId":"fall-tuition","semanticEventCode":"fall_tuition_payment","academicPhase":"fall","semanticMarkers":["fall","2학기"],"primaryTerm":"fall","allowedOccurrenceTerms":["fall"],"termMemberships":["fall"],"subscriptionBundle":"fall_winter","priority":100,"requiresReview":false},
+    {"ruleId":"fall-open","semanticEventCode":"fall_open","academicPhase":"fall","semanticMarkers":["fall","2학기"],"primaryTerm":"fall","allowedOccurrenceTerms":["fall"],"termMemberships":["fall"],"subscriptionBundle":"fall_winter","priority":100,"requiresReview":false},
+    {"ruleId":"fall-close","semanticEventCode":"fall_close","academicPhase":"fall","semanticMarkers":["fall","2학기"],"primaryTerm":"fall","allowedOccurrenceTerms":["fall"],"termMemberships":["fall"],"subscriptionBundle":"fall_winter","priority":100,"requiresReview":false},
+    {"ruleId":"winter-session","semanticEventCode":"winter_session","academicPhase":"winter","semanticMarkers":["winter","겨울 계절학기"],"primaryTerm":"winter","allowedOccurrenceTerms":["winter"],"termMemberships":["winter"],"subscriptionBundle":"fall_winter","priority":100,"requiresReview":false}
+  ]
+}

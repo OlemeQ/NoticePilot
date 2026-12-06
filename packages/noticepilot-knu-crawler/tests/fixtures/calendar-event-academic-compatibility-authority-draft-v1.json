@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "noticepilot.calendarEventAcademicCompatibilityAuthorityFixture.v1",
+  "referenceSchema": "noticepilot.calendarEventAcademicCompatibilityAuthorityDraft.v0.1",
+  "activation": {
+    "calendarEventMutationAuthorized": false,
+    "subscriptionProfileChangeAuthorized": false,
+    "persistedMigrationAuthorized": false,
+    "feedOrIcsActivationAuthorized": false
+  },
+  "domainDefaults": {
+    "absentReconciliationDomain": "general_notice",
+    "academicReconciliationDomain": "official_academic_calendar",
+    "generalNoticeS28PolicySchemaVersion": "noticepilot.feedEligibilityPolicy.v0.2",
+    "generalNoticeReviewAggregationMode": "canonical_candidate_only"
+  },
+  "scopeDerivation": {
+    "scopeOrder": ["chuncheon_samcheok", "gangneung_wonju"],
+    "campusToScope": {
+      "chuncheon": "chuncheon_samcheok",
+      "samcheok": "chuncheon_samcheok",
+      "dogye": "chuncheon_samcheok",
+      "gangneung_wonju": "gangneung_wonju"
+    },
+    "selectedCampuses": ["gangneung_wonju", "dogye", "chuncheon", "samcheok", "dogye"],
+    "expectedScopeIds": ["chuncheon_samcheok", "gangneung_wonju"]
+  },
+  "activeRevisionAuthority": {
+    "calendarEvent": {
+      "calendarEventId": "evt_11111111111111111111111111111111",
+      "activeRevisionId": "evrev_111111111111111111111111111111",
+      "candidateReviewState": "auto_confirmed"
+    },
+    "revisions": [
+      {"revisionId": "evrev_00000000000000000000000000000000", "active": false, "reviewState": "auto_confirmed"},
+      {"revisionId": "evrev_111111111111111111111111111111", "active": true, "reviewState": "requires_review"}
+    ],
+    "expectedEligible": false,
+    "expectedReason": "review_state_requires_review"
+  },
+  "operationalDateAuthority": {
+    "hasValidNormalizedDate": true,
+    "hasAuthoritativeOperationalDate": false,
+    "expectedEligible": false,
+    "expectedReason": "missing_authoritative_operational_date"
+  },
+  "academicEligibilityVocabulary": {
+    "inputFields": [
+      "activeRevisionReviewState",
+      "hasValidNormalizedDate",
+      "hasAuthoritativeOperationalDate"
+    ],
+    "decisionCodes": [
+      "eligible_active_revision_confirmed",
+      "review_state_requires_review",
+      "review_state_unknown",
+      "missing_authoritative_operational_date",
+      "invalid_normalized_date",
+      "representative_source_withheld"
+    ]
+  },
+  "representativeSourceProjection": {
+    "sourceLinks": [
+      {"sourceLinkId": "evsrc_11111111111111111111111111111111", "url": "https://www.kangwon.ac.kr/calendar/official"},
+      {"sourceLinkId": "evsrc_22222222222222222222222222222222", "url": "https://www.kangwon.ac.kr/notice/change-1"},
+      {"sourceLinkId": "evsrc_33333333333333333333333333333333", "url": "https://www.kangwon.ac.kr/notice/change-2"}
+    ],
+    "representativeSourceLinkId": "evsrc_33333333333333333333333333333333",
+    "publicationStatus": "withheld",
+    "userFacingOfficialUrl": null,
+    "expectedInternalLinkCount": 3,
+    "expectedUserUrlCount": 0
+  },
+  "missingUnverified": {
+    "observation": "missing_unverified",
+    "before": {
+      "calendarEventId": "evt_11111111111111111111111111111111",
+      "uid": "evt_11111111111111111111111111111111@noticepilot.example",
+      "sequence": 4,
+      "icsDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "campusSplit": {
+    "baseline": {"calendarEventId": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "uid": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@noticepilot.example", "sequence": 2},
+    "baselineSuccessor": {"calendarEventId": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "uid": "evt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@noticepilot.example", "sequence": 3},
+    "changedBranch": {"calendarEventId": "evt_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "uid": "evt_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb@noticepilot.example", "sequence": 0}
+  },
+  "baselineRegistry": {
+    "registryId": "s27c-publishable-corpus-20260713-v1",
+    "calendarEventCount": 900,
+    "revisionCount": 901,
+    "sourceLinkCount": 909,
+    "activeRevisionCount": 900
+  },
+  "migrationAndRollback": {
+    "subscriptionProfileVersion": "creator_approval_required",
+    "nullability": "creator_approval_required",
+    "backfill": "creator_approval_required",
+    "publicApi": "creator_approval_required",
+    "persistedMigration": "creator_approval_required",
+    "rollback": "disable_academic_adapter_without_mutating_general_notice_records"
+  }
+}

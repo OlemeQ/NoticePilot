@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "noticepilot.corpus.expected.v1",
+  "id": "synthetic-lab-registration",
+  "sourceTitle": "예제 실험실 견학 신청",
+  "noticeType": "school_notice",
+  "expected": {
+    "items": [
+      {
+        "assertionId": "synthetic-lab-registration-item",
+        "kind": "deadline",
+        "title": "예제 실험실 견학 신청",
+        "dateExpression": "2026-12-11",
+        "normalizedDate": "2026-12-11",
+        "evidence": "신청 마감일은 2026-12-11입니다.",
+        "reviewRequired": false
+      }
+    ],
+    "calendarEventCandidates": [
+      {
+        "assertionId": "synthetic-lab-registration-event",
+        "eventType": "deadline",
+        "title": "예제 실험실 견학 신청",
+        "dateExpression": "2026-12-11",
+        "normalizedDate": "2026-12-11",
+        "evidence": "신청 마감일은 2026-12-11입니다.",
+        "reviewRequired": false
+      }
+    ]
+  }
+}

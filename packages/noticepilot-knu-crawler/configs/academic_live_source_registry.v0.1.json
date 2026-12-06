@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "noticepilot.academicLiveSourceRegistry.v0.1",
+  "institutionId": "kangwon.ac.kr",
+  "sources": [
+    {
+      "boardId": "714",
+      "academicScopeId": "chuncheon_samcheok",
+      "listUrl": "https://www.kangwon.ac.kr/ko/bbs/714/list.do"
+    },
+    {
+      "boardId": "873",
+      "academicScopeId": "gangneung_wonju",
+      "listUrl": "https://www.kangwon.ac.kr/ko/bbs/873/list.do"
+    }
+  ]
+}

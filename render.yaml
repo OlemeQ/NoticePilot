@@ -1,0 +1,13 @@
+previews:
+  generation: off
+
+services:
+  - type: web
+    name: noticepilot-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: off
+    healthCheckPath: /api/health
+    numInstances: 1
