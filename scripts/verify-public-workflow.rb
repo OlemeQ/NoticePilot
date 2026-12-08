@@ -46,6 +46,7 @@ def yaml_value(node, depth = 0)
   when Psych::Nodes::Scalar
     return false if node.plain && node.value == 'false'
     return true if node.plain && node.value == 'true'
+    return nil if node.plain && (node.value.empty? || %w[~ null Null NULL].include?(node.value))
 
     node.value
   else
@@ -132,6 +133,11 @@ def check_workflow(path)
   events = workflow['on']
   names = events.is_a?(Hash) ? events.keys : Array(events)
   require_policy(!names.empty? && (names - ALLOWED_EVENTS).empty?, 'workflow contains an unreviewed event')
+  if events.is_a?(Hash)
+    pull_request_options = events['pull_request']
+    require_policy(pull_request_options.nil? || pull_request_options == {},
+                   'pull_request event options must be empty')
+  end
   check_permissions(workflow['permissions'])
   check_environment(workflow['env']) if workflow.key?('env')
   jobs = check_jobs(workflow['jobs'], workflow['permissions'])
