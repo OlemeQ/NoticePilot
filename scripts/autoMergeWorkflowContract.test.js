@@ -37,7 +37,23 @@ test('equivalent quoted YAML keys and flow mappings pass', (t) => {
   assert.equal(result.status, 0, result.stderr)
 })
 
+for (const declaration of ['pull_request: null', 'pull_request: ~', 'pull_request: {}']) {
+  test(`the public CI policy accepts an unrestricted ${declaration}`, (t) => {
+    const equivalent = workflow.replace('  pull_request:\n', `  ${declaration}\n`)
+    assert.notEqual(equivalent, workflow)
+    const result = check(fixture(t, equivalent))
+    assert.equal(result.status, 0, result.stderr)
+  })
+}
+
 const rejected = [
+  ['pull_request paths filter', '  pull_request:\n', '  pull_request:\n    paths: [docs/**]\n', /pull_request event options/],
+  ['pull_request paths-ignore filter', '  pull_request:\n', '  pull_request:\n    paths-ignore: [docs/**]\n', /pull_request event options/],
+  ['pull_request branches filter', '  pull_request:\n', '  pull_request:\n    branches: [main]\n', /pull_request event options/],
+  ['pull_request branches-ignore filter', '  pull_request:\n', '  pull_request:\n    branches-ignore: [main]\n', /pull_request event options/],
+  ['pull_request activity filter', '  pull_request:\n', '  pull_request:\n    types: [opened]\n', /pull_request event options/],
+  ['pull_request sequence value', '  pull_request:\n', '  pull_request: []\n', /pull_request event options/],
+  ['pull_request string value', '  pull_request:\n', '  pull_request: "null"\n', /pull_request event options/],
   ['workflow write permission', 'permissions:\n  contents: read', 'permissions: { contents: write }', /permission/],
   ['workflow-wide write access', 'permissions:\n  contents: read', 'permissions: write-all', /permission/],
   ['implicit default permissions', 'permissions:\n  contents: read\n\n', '', /permission/],
